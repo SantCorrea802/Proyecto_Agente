@@ -1,0 +1,30 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Credenciales
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Frontend
+node_modules/
+dist/
+
+# SQLite temporales
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# IDE y sistema operativo
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

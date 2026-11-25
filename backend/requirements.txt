@@ -1,0 +1,8 @@
+smolagents[openai]==1.22.0
+python-dotenv
+fastapi
+uvicorn
+pandas
+matplotlib
+ipykernel
+pytest
