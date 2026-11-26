@@ -31,3 +31,6 @@ Thumbs.db
 
 # Archivos generados durante la importacion
 data/importados/
+
+# Almacenamiento local de conversaciones
+data/app.sqlite3*
