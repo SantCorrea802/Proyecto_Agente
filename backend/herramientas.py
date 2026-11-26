@@ -17,45 +17,45 @@ MAX_CLASES = 20
 
 
 @contextmanager
-def conectar_bd():
-    """Abre y cierra una conexión de solo lectura a Chinook"""
+def conectar_bd(db_path: Path = DB_PATH):
+    """Abre una conexion de solo lectura a la base de datos"""
 
-    if not DB_PATH.is_file():
-        raise FileNotFoundError(f"No se encontró la base de datos: {DB_PATH}")
+    db_path = Path(db_path).resolve()
 
-    uri = f"{DB_PATH.as_uri()}?mode=ro"
+    if not db_path.is_file():
+        raise FileNotFoundError(f"No se encontro la base de datos: {db_path}")
+
+    uri = f"{db_path.as_uri()}?mode=ro"
     conn = sqlite3.connect(uri, uri=True, timeout=2.0)
 
     try:
         conn.execute("PRAGMA query_only = ON")
         conn.execute("PRAGMA trusted_schema = OFF")
         yield conn
-
     finally:
         conn.close()
 
-def listar_tablas() -> list[str]:
-    """Devuelve los nombres de las tablas de Chinook."""
+def listar_tablas(db_path: Path = DB_PATH) -> list[str]:
+    """Devuelve los nombres de las tablas disponibles"""
 
-    with conectar_bd() as conn:
-
+    with conectar_bd(db_path) as conn:
         resultados = conn.execute("""
             SELECT name
             FROM sqlite_master
             WHERE type = 'table'
-              AND name NOT LIKE 'sqlite_%'
+              AND name NOT GLOB 'sqlite_*'
             ORDER BY name
         """).fetchall()
 
     return [fila[0] for fila in resultados]
 
 
-def obtener_esquema() -> dict:
+def obtener_esquema(db_path: Path = DB_PATH) -> dict:
     """Devuelve las columnas y relaciones de las tablas."""
 
     esquema = {}
-    with conectar_bd() as conn:
-        for tabla in listar_tablas():
+    with conectar_bd(db_path) as conn:
+        for tabla in listar_tablas(db_path):
             nombre = tabla.replace('"', '""')
             columnas = conn.execute(f'PRAGMA table_info("{nombre}")').fetchall()
 
@@ -146,7 +146,7 @@ def autorizar_sql(
     return sqlite3.SQLITE_DENY
 
 
-def _ejecutar_sql(consulta: str, max_filas: int) -> dict:
+def _ejecutar_sql(consulta: str, max_filas: int, db_path: Path = DB_PATH) -> dict:
     """Ejecuta una consulta SQL controlada sobre Chinook"""
 
     if not isinstance(consulta, str):
@@ -160,7 +160,7 @@ def _ejecutar_sql(consulta: str, max_filas: int) -> dict:
     if len(consulta) > MAX_LONGITUD_SQL:
         raise ValueError("La consulta es demasiado larga.")
 
-    with conectar_bd() as conn:
+    with conectar_bd(db_path) as conn:
         conn.set_authorizer(autorizar_sql)
         conn.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 100_000)
         inicio = time.monotonic()
@@ -187,17 +187,17 @@ def _ejecutar_sql(consulta: str, max_filas: int) -> dict:
             "tiempo_ms": round(duracion * 1000, 3)
         }
 
-def ejecutar_sql(consulta: str) -> dict:
-    """Ejecuta una consulta SQL controlada sobre Chinook"""
-    return _ejecutar_sql(consulta, MAX_FILAS)
+def ejecutar_sql(consulta: str, db_path: Path = DB_PATH) -> dict:
+    """Ejecuta una consulta SQL controlada"""
+    return _ejecutar_sql(consulta, MAX_FILAS, db_path)
 
 def es_numero(valor) -> bool:
     return (isinstance(valor, (int, float)) and not isinstance(valor, bool) and math.isfinite(valor))
 
-def calcular_estadisticas(consulta: str) -> dict:
+def calcular_estadisticas(consulta: str, db_path: Path = DB_PATH) -> dict:
     """Calcula estadisticas descriptivas sobre una columna numerica"""
 
-    resultado = _ejecutar_sql(consulta, MAX_FILAS_ANALISIS)
+    resultado = _ejecutar_sql(consulta, MAX_FILAS_ANALISIS, db_path)
 
     if len(resultado["columnas"]) != 1:
         raise ValueError("La consulta debe devolver una sola columna")
@@ -230,7 +230,7 @@ def calcular_estadisticas(consulta: str) -> dict:
         "rango": maximo - minimo
     }
 
-def generar_grafico(consulta: str, tipo: str, titulo: str) -> dict:
+def generar_grafico(consulta: str, tipo: str, titulo: str, db_path: Path = DB_PATH) -> dict:
     """Prepara los datos necesarios para generar un grafico"""
 
     tipos_permitidos = {
@@ -247,15 +247,15 @@ def generar_grafico(consulta: str, tipo: str, titulo: str) -> dict:
     titulo = titulo.strip()
 
     if tipo == "scatter":
-        return generar_scatter(consulta, titulo)
+        return generar_scatter(consulta, titulo, db_path)
 
     if tipo == "histogram":
-        return generar_histograma(consulta, titulo)
+        return generar_histograma(consulta, titulo, db_path)
 
     if tipo == "confusion_matrix":
-        return generar_matriz_confusion(consulta, titulo)
+        return generar_matriz_confusion(consulta, titulo, db_path)
 
-    resultado = ejecutar_sql(consulta)
+    resultado = ejecutar_sql(consulta, db_path)
 
     if len(resultado["columnas"]) != 2:
         raise ValueError("La consulta debe devolver dos columnas")
@@ -291,10 +291,10 @@ def generar_grafico(consulta: str, tipo: str, titulo: str) -> dict:
     }
 
 
-def generar_scatter(consulta: str, titulo: str) -> dict:
+def generar_scatter(consulta: str, titulo: str, db_path: Path = DB_PATH) -> dict:
     """Prepara los puntos de un grafico de dispersion"""
 
-    resultado = _ejecutar_sql(consulta, MAX_PUNTOS_SCATTER)
+    resultado = _ejecutar_sql(consulta, MAX_PUNTOS_SCATTER, db_path)
 
     if len(resultado["columnas"]) != 2:
         raise ValueError("El scatter requiere dos columnas")
@@ -321,10 +321,10 @@ def generar_scatter(consulta: str, titulo: str) -> dict:
         "puntos": puntos
     }
 
-def generar_histograma(consulta: str, titulo: str) -> dict:
+def generar_histograma(consulta: str, titulo: str, db_path: Path = DB_PATH) -> dict:
     """Calcula los intervalos y frecuencias de un histograma"""
 
-    resultado = _ejecutar_sql(consulta, MAX_FILAS_ANALISIS)
+    resultado = _ejecutar_sql(consulta, MAX_FILAS_ANALISIS, db_path)
 
     if len(resultado["columnas"]) != 1:
         raise ValueError("El histograma requiere una columna")
@@ -372,10 +372,10 @@ def generar_histograma(consulta: str, titulo: str) -> dict:
         "valores_nulos": resultado["cantidad_filas"] - len(valores)
     }
 
-def generar_matriz_confusion(consulta: str, titulo: str) -> dict:
+def generar_matriz_confusion(consulta: str, titulo: str, db_path: Path = DB_PATH) -> dict:
     """Compara las etiquetas reales con las etiquetas predichas"""
 
-    resultado = _ejecutar_sql(consulta, MAX_FILAS_ANALISIS)
+    resultado = _ejecutar_sql(consulta, MAX_FILAS_ANALISIS, db_path)
 
     if len(resultado["columnas"]) != 2:
         raise ValueError("Se requieren las etiquetas reales y predichas")

@@ -1,7 +1,11 @@
+import argparse
+from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 import json
 from backend.agente import ejecutar_agente
+from backend.memoria import registrar_turno
+from backend.fuentes_datos import importar_archivo
 
 def mostrar_grafico(grafico: dict):
     tipo = grafico["tipo"]
@@ -60,34 +64,86 @@ def mostrar_grafico(grafico: dict):
     plt.close(fig)
 
 def main():
+    parser = argparse.ArgumentParser(description="Asistente inteligente de IA")
+
+    grupo = parser.add_mutually_exclusive_group()
+    grupo.add_argument("--db", type=Path, help="Base de datos SQLite")
+    grupo.add_argument("--archivo", type=Path, help="Archivo CSV o Excel")
+
+    parser.add_argument("--hoja", type=str, help="Hoja del archivo Excel")
+    parser.add_argument("--separador", default=",", help="Separador del CSV")
+    parser.add_argument("--decimal", default=".", help="Separador decimal del CSV")
+    args = parser.parse_args()
+
+    db_path = None
+    fuente = "Ninguna"
+
+    if args.hoja is not None and args.archivo is None:
+        parser.error("--hoja requiere --archivo")
+
+    try:
+        if args.db:
+            db_path = args.db.resolve()
+
+            if not db_path.is_file():
+                raise FileNotFoundError("No se encontro la base de datos")
+
+            fuente = args.db.name
+
+        elif args.archivo:
+            db_path = importar_archivo(
+                args.archivo, hoja=args.hoja,
+                separador=args.separador, decimal=args.decimal
+            )
+            fuente = args.archivo.name
+
+            if args.hoja:
+                fuente += f" - {args.hoja}"
+
+    except Exception as error:
+        parser.error(str(error))
+
     print("=" * 55)
-    print("AGENTE ANALISTA DE DATOS - CHINOOK")
-    print("Escribe 'salir' para terminar")
+    print("ASISTENTE INTELIGENTE DE IA")
+    print(f"Fuente de datos: {fuente}")
+    print("Escribe 'salir' para terminar o '/limpiar' para reiniciar la conversacion")
     print("=" * 55)
+
+    historial = []
 
     while True:
         try:
             pregunta = input("\nUsuario: ").strip()
+
             if pregunta.lower() == "salir":
                 break
+
+            if pregunta.lower() == "/limpiar":
+                historial.clear()
+                print("Historial eliminado")
+                continue
+
             if not pregunta:
                 continue
 
-            resultado = ejecutar_agente(pregunta)
+            resultado = ejecutar_agente(pregunta, db_path, historial)
+            registrar_turno(historial, resultado)
             print("\nAgente:")
             print(resultado["respuesta"])
-            print("\nAcciones ejecutadas:")
-            for i, accion in enumerate(resultado["acciones"], start=1):
-                print(f"\n{i}. {accion['herramienta']}")
-                print(f"Argumentos: {accion['argumentos']}")
-                print(f"Estado: {accion['estado']}")
-                print(f"Tiempo: {accion['tiempo_ms']} ms")
+            if resultado["acciones"]:
+                print("\nAcciones ejecutadas:")
 
-                if accion["error"]:
-                    print(f"Error: {accion['error']}")
+                for i, accion in enumerate(resultado["acciones"], start=1):
+                    print(f"\n{i}. {accion['herramienta']}")
+                    print(f"Argumentos: {accion['argumentos']}")
+                    print(f"Estado: {accion['estado']}")
+                    print(f"Tiempo: {accion['tiempo_ms']} ms")
+
+                    if accion["error"]:
+                        print(f"Error: {accion['error']}")
 
             print("\nGraficos generados:")
-
+            print(f"Turnos en memoria: {len(historial)}")
             for grafico in resultado["graficos"]:
                 print(f'{grafico["tipo"]}: {grafico["titulo"]}')
                 mostrar_grafico(grafico)
