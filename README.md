@@ -104,7 +104,3 @@ frontend/   # Aplicación web
 data/      # Bases de datos y archivos de ejemplo
 tests/     # Pruebas automatizadas
 ```
-
-## Limitaciones
-
-La aplicación está diseñada para una demostración académica local, sin autenticación ni despliegue público. Las respuestas del agente pueden contener errores y dependen de la disponibilidad y cuota de la API del modelo. No se deben importar datos sensibles o confidenciales sin autorización, ya que las preguntas y resultados de herramientas pueden enviarse al proveedor del LLM.
