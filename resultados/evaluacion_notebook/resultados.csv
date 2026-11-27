@@ -1,0 +1,33 @@
+﻿id,categoria,pregunta,estado_http,estado_agente,persistido,tiempo_ms,herramientas,herramientas_ok,herramientas_error,grafico_generado,respuesta,error_http,correcta_manual,observacion_manual
+1,Conteo,¿Cuántos clientes hay registrados en la base de datos?,200,success,True,4047.74,2,2,0,False,Hay 59 clientes registrados en la base de datos.,,,
+2,Conteo,¿Cuántas facturas existen en total?,200,success,True,2023.262,2,2,0,False,Existen en total 412 facturas en la base de datos (tabla Invoice).,,,
+3,Agregación,¿Cuál es el ingreso total generado por todas las facturas?,200,success,True,2770.8,3,3,0,False,El ingreso total generado por todas las facturas es de 2328.60.,,,
+4,Agrupación y gráfico,¿Cuáles son los cinco países con mayores ingresos? Muéstralos en una tabla y genera un gráfico de barras.,200,success,True,4014.363,4,4,0,True,"Los cinco países con mayores ingresos según las facturas son:
+
+1. **USA**: $523.06
+2. **Canada**: $303.96
+3. **France**: $195.10
+4. **Brazil**: $190.10
+5. **Germany**: $156.48
+
+A continuación se muestra el gráfico de barras correspondiente generado con los datos de ingresos por país:
+
+- **Tipo de gráfico**: Barras (`bar`)
+- **Título**: Top 5 Países por Ingresos
+- **Eje X**: País (`Country`)
+- **Eje Y**: Ingresos Totales (`TotalRevenue`)
+- **Datos**:
+  - USA: 523.06
+  - Canada: 303.96
+  - France: 195.10
+  - Brazil: 190.10
+  - Germany: 156.48",,,
+5,Consulta multitabla,¿Cuáles son los cinco géneros musicales con más unidades vendidas? Ordénalos de mayor a menor.,500,,False,5081.8,0,0,0,False,,"{""detail"":""Error durante la ejecución del agente""}",,
+6,Agrupación,¿Cuáles son los cinco clientes que más dinero han gastado? Indica sus nombres y el total gastado.,200,success,True,2910.93,3,3,0,False,"Los cinco clientes que más dinero han gastado son:
+1. Helena Holý - 49.62
+2. Richard Cunningham - 47.62
+3. Luis Rojas - 46.62
+4. Ladislav Kovács - 45.62
+5. Hugh O'Reilly - 45.62",,,
+7,Serie temporal y gráfico,Muestra la evolución mensual de los ingresos durante 2013 mediante un gráfico de líneas.,200,success,True,3579.973,3,3,0,True,"Se ha generado exitosamente el gráfico de líneas con la evolución mensual de los ingresos durante el año 2013. Los datos muestran los ingresos totales por mes, comenzando en 37.62 en enero hasta alcanzar el valor máximo de 49.62 en noviembre y cerrar diciembre con 38.62.",,,
+8,Información no disponible,¿Cuál es el salario promedio de los empleados?,200,success,True,3850.83,4,3,1,False,"La tabla de empleados (Employee) en la base de datos no contiene información sobre los salarios ni ninguna columna relacionada con remuneraciones, por lo que no es posible calcular el salario promedio de los empleados.",,,

@@ -1,0 +1,158 @@
+{
+  "1": [
+    {
+      "total_clientes": 59
+    }
+  ],
+  "2": [
+    {
+      "total_facturas": 412
+    }
+  ],
+  "3": [
+    {
+      "ingresos_totales": 2328.6
+    }
+  ],
+  "4": [
+    {
+      "pais": "USA",
+      "ingresos": 523.06
+    },
+    {
+      "pais": "Canada",
+      "ingresos": 303.96
+    },
+    {
+      "pais": "France",
+      "ingresos": 195.1
+    },
+    {
+      "pais": "Brazil",
+      "ingresos": 190.1
+    },
+    {
+      "pais": "Germany",
+      "ingresos": 156.48
+    }
+  ],
+  "5": [
+    {
+      "genero": "Rock",
+      "unidades_vendidas": 835
+    },
+    {
+      "genero": "Latin",
+      "unidades_vendidas": 386
+    },
+    {
+      "genero": "Metal",
+      "unidades_vendidas": 264
+    },
+    {
+      "genero": "Alternative & Punk",
+      "unidades_vendidas": 244
+    },
+    {
+      "genero": "Jazz",
+      "unidades_vendidas": 80
+    }
+  ],
+  "6": [
+    {
+      "CustomerId": 6,
+      "cliente": "Helena Holý",
+      "total_gastado": 49.62
+    },
+    {
+      "CustomerId": 26,
+      "cliente": "Richard Cunningham",
+      "total_gastado": 47.62
+    },
+    {
+      "CustomerId": 57,
+      "cliente": "Luis Rojas",
+      "total_gastado": 46.62
+    },
+    {
+      "CustomerId": 45,
+      "cliente": "Ladislav Kovács",
+      "total_gastado": 45.62
+    },
+    {
+      "CustomerId": 46,
+      "cliente": "Hugh O'Reilly",
+      "total_gastado": 45.62
+    }
+  ],
+  "7": [
+    {
+      "mes": "2013-01",
+      "ingresos": 37.62
+    },
+    {
+      "mes": "2013-02",
+      "ingresos": 27.72
+    },
+    {
+      "mes": "2013-03",
+      "ingresos": 37.62
+    },
+    {
+      "mes": "2013-04",
+      "ingresos": 33.66
+    },
+    {
+      "mes": "2013-05",
+      "ingresos": 37.62
+    },
+    {
+      "mes": "2013-06",
+      "ingresos": 37.62
+    },
+    {
+      "mes": "2013-07",
+      "ingresos": 37.62
+    },
+    {
+      "mes": "2013-08",
+      "ingresos": 37.62
+    },
+    {
+      "mes": "2013-09",
+      "ingresos": 37.62
+    },
+    {
+      "mes": "2013-10",
+      "ingresos": 37.62
+    },
+    {
+      "mes": "2013-11",
+      "ingresos": 49.62
+    },
+    {
+      "mes": "2013-12",
+      "ingresos": 38.62
+    }
+  ],
+  "8": {
+    "columnas_employee": [
+      "EmployeeId",
+      "LastName",
+      "FirstName",
+      "Title",
+      "ReportsTo",
+      "BirthDate",
+      "HireDate",
+      "Address",
+      "City",
+      "State",
+      "Country",
+      "PostalCode",
+      "Phone",
+      "Fax",
+      "Email"
+    ],
+    "campo_salario_disponible": false
+  }
+}

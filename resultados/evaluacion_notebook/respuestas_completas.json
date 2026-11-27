@@ -1,0 +1,3522 @@
+[
+  {
+    "caso": {
+      "id": 1,
+      "categoria": "Conteo",
+      "pregunta": "¿Cuántos clientes hay registrados en la base de datos?",
+      "sql_referencia": "SELECT COUNT(*) AS total_clientes FROM Customer",
+      "requiere_grafico": false
+    },
+    "codigo_http": 200,
+    "respuesta": {
+      "conversacion_id": "a6a2bc32-e0de-43a9-be72-18569df090f2",
+      "persistido": true,
+      "pregunta": "¿Cuántos clientes hay registrados en la base de datos?",
+      "respuesta": "Hay 59 clientes registrados en la base de datos.",
+      "estado": "success",
+      "fuente": "Chinook.sqlite",
+      "acciones": [
+        {
+          "herramienta": "listar_tablas",
+          "argumentos": {},
+          "resultado": [
+            "Album",
+            "Artist",
+            "Customer",
+            "Employee",
+            "Genre",
+            "Invoice",
+            "InvoiceLine",
+            "MediaType",
+            "Playlist",
+            "PlaylistTrack",
+            "Track"
+          ],
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 2.198
+        },
+        {
+          "herramienta": "ejecutar_sql",
+          "argumentos": {
+            "consulta": "SELECT COUNT(*) FROM Customer"
+          },
+          "resultado": {
+            "columnas": [
+              "COUNT(*)"
+            ],
+            "filas": [
+              [
+                59
+              ]
+            ],
+            "cantidad_filas": 1,
+            "truncado": false,
+            "tiempo_ms": 0.401
+          },
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 1.055
+        }
+      ],
+      "tablas": [
+        {
+          "columnas": [
+            "COUNT(*)"
+          ],
+          "filas": [
+            [
+              59
+            ]
+          ],
+          "cantidad_filas": 1,
+          "truncado": false,
+          "tiempo_ms": 0.401
+        }
+      ],
+      "graficos": [],
+      "cantidad_acciones": 2,
+      "tiempo_ms": 4047.74,
+      "modelo": "gemini-3.5-flash-lite"
+    },
+    "tiempo_externo_ms": 4100.62
+  },
+  {
+    "caso": {
+      "id": 2,
+      "categoria": "Conteo",
+      "pregunta": "¿Cuántas facturas existen en total?",
+      "sql_referencia": "SELECT COUNT(*) AS total_facturas FROM Invoice",
+      "requiere_grafico": false
+    },
+    "codigo_http": 200,
+    "respuesta": {
+      "conversacion_id": "26e5502a-25b6-49cd-abbd-5b099bb7a175",
+      "persistido": true,
+      "pregunta": "¿Cuántas facturas existen en total?",
+      "respuesta": "Existen en total 412 facturas en la base de datos (tabla Invoice).",
+      "estado": "success",
+      "fuente": "Chinook.sqlite",
+      "acciones": [
+        {
+          "herramienta": "listar_tablas",
+          "argumentos": {},
+          "resultado": [
+            "Album",
+            "Artist",
+            "Customer",
+            "Employee",
+            "Genre",
+            "Invoice",
+            "InvoiceLine",
+            "MediaType",
+            "Playlist",
+            "PlaylistTrack",
+            "Track"
+          ],
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 1.119
+        },
+        {
+          "herramienta": "ejecutar_sql",
+          "argumentos": {
+            "consulta": "SELECT COUNT(*) FROM Invoice;"
+          },
+          "resultado": {
+            "columnas": [
+              "COUNT(*)"
+            ],
+            "filas": [
+              [
+                412
+              ]
+            ],
+            "cantidad_filas": 1,
+            "truncado": false,
+            "tiempo_ms": 0.572
+          },
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 1.545
+        }
+      ],
+      "tablas": [
+        {
+          "columnas": [
+            "COUNT(*)"
+          ],
+          "filas": [
+            [
+              412
+            ]
+          ],
+          "cantidad_filas": 1,
+          "truncado": false,
+          "tiempo_ms": 0.572
+        }
+      ],
+      "graficos": [],
+      "cantidad_acciones": 2,
+      "tiempo_ms": 2023.262,
+      "modelo": "gemini-3.5-flash-lite"
+    },
+    "tiempo_externo_ms": 2063.86
+  },
+  {
+    "caso": {
+      "id": 3,
+      "categoria": "Agregación",
+      "pregunta": "¿Cuál es el ingreso total generado por todas las facturas?",
+      "sql_referencia": "SELECT ROUND(SUM(Total), 2) AS ingresos_totales FROM Invoice",
+      "requiere_grafico": false
+    },
+    "codigo_http": 200,
+    "respuesta": {
+      "conversacion_id": "a71e2545-e780-4df9-b5c3-9dec5067da39",
+      "persistido": true,
+      "pregunta": "¿Cuál es el ingreso total generado por todas las facturas?",
+      "respuesta": "El ingreso total generado por todas las facturas es de 2328.60.",
+      "estado": "success",
+      "fuente": "Chinook.sqlite",
+      "acciones": [
+        {
+          "herramienta": "listar_tablas",
+          "argumentos": {},
+          "resultado": [
+            "Album",
+            "Artist",
+            "Customer",
+            "Employee",
+            "Genre",
+            "Invoice",
+            "InvoiceLine",
+            "MediaType",
+            "Playlist",
+            "PlaylistTrack",
+            "Track"
+          ],
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 1.084
+        },
+        {
+          "herramienta": "obtener_esquema",
+          "argumentos": {},
+          "resultado": {
+            "Album": {
+              "columnas": [
+                {
+                  "nombre": "AlbumId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Title",
+                  "tipo": "NVARCHAR(160)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "ArtistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "ArtistId",
+                  "tabla_referenciada": "Artist",
+                  "columna_referenciada": "ArtistId"
+                }
+              ]
+            },
+            "Artist": {
+              "columnas": [
+                {
+                  "nombre": "ArtistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "Customer": {
+              "columnas": [
+                {
+                  "nombre": "CustomerId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "FirstName",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "LastName",
+                  "tipo": "NVARCHAR(20)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Company",
+                  "tipo": "NVARCHAR(80)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Address",
+                  "tipo": "NVARCHAR(70)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "City",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "State",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Country",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "PostalCode",
+                  "tipo": "NVARCHAR(10)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Phone",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Fax",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Email",
+                  "tipo": "NVARCHAR(60)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "SupportRepId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "SupportRepId",
+                  "tabla_referenciada": "Employee",
+                  "columna_referenciada": "EmployeeId"
+                }
+              ]
+            },
+            "Employee": {
+              "columnas": [
+                {
+                  "nombre": "EmployeeId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "LastName",
+                  "tipo": "NVARCHAR(20)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "FirstName",
+                  "tipo": "NVARCHAR(20)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Title",
+                  "tipo": "NVARCHAR(30)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "ReportsTo",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BirthDate",
+                  "tipo": "DATETIME",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "HireDate",
+                  "tipo": "DATETIME",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Address",
+                  "tipo": "NVARCHAR(70)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "City",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "State",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Country",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "PostalCode",
+                  "tipo": "NVARCHAR(10)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Phone",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Fax",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Email",
+                  "tipo": "NVARCHAR(60)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "ReportsTo",
+                  "tabla_referenciada": "Employee",
+                  "columna_referenciada": "EmployeeId"
+                }
+              ]
+            },
+            "Genre": {
+              "columnas": [
+                {
+                  "nombre": "GenreId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "Invoice": {
+              "columnas": [
+                {
+                  "nombre": "InvoiceId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "CustomerId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "InvoiceDate",
+                  "tipo": "DATETIME",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "BillingAddress",
+                  "tipo": "NVARCHAR(70)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingCity",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingState",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingCountry",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingPostalCode",
+                  "tipo": "NVARCHAR(10)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Total",
+                  "tipo": "NUMERIC(10,2)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "CustomerId",
+                  "tabla_referenciada": "Customer",
+                  "columna_referenciada": "CustomerId"
+                }
+              ]
+            },
+            "InvoiceLine": {
+              "columnas": [
+                {
+                  "nombre": "InvoiceLineId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "InvoiceId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "TrackId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "UnitPrice",
+                  "tipo": "NUMERIC(10,2)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Quantity",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "TrackId",
+                  "tabla_referenciada": "Track",
+                  "columna_referenciada": "TrackId"
+                },
+                {
+                  "columna": "InvoiceId",
+                  "tabla_referenciada": "Invoice",
+                  "columna_referenciada": "InvoiceId"
+                }
+              ]
+            },
+            "MediaType": {
+              "columnas": [
+                {
+                  "nombre": "MediaTypeId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "Playlist": {
+              "columnas": [
+                {
+                  "nombre": "PlaylistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "PlaylistTrack": {
+              "columnas": [
+                {
+                  "nombre": "PlaylistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "TrackId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "TrackId",
+                  "tabla_referenciada": "Track",
+                  "columna_referenciada": "TrackId"
+                },
+                {
+                  "columna": "PlaylistId",
+                  "tabla_referenciada": "Playlist",
+                  "columna_referenciada": "PlaylistId"
+                }
+              ]
+            },
+            "Track": {
+              "columnas": [
+                {
+                  "nombre": "TrackId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(200)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "AlbumId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "MediaTypeId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "GenreId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Composer",
+                  "tipo": "NVARCHAR(220)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Milliseconds",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Bytes",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "UnitPrice",
+                  "tipo": "NUMERIC(10,2)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "MediaTypeId",
+                  "tabla_referenciada": "MediaType",
+                  "columna_referenciada": "MediaTypeId"
+                },
+                {
+                  "columna": "GenreId",
+                  "tabla_referenciada": "Genre",
+                  "columna_referenciada": "GenreId"
+                },
+                {
+                  "columna": "AlbumId",
+                  "tabla_referenciada": "Album",
+                  "columna_referenciada": "AlbumId"
+                }
+              ]
+            }
+          },
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 10.258
+        },
+        {
+          "herramienta": "ejecutar_sql",
+          "argumentos": {
+            "consulta": "SELECT SUM(Total) FROM Invoice"
+          },
+          "resultado": {
+            "columnas": [
+              "SUM(Total)"
+            ],
+            "filas": [
+              [
+                2328.6
+              ]
+            ],
+            "cantidad_filas": 1,
+            "truncado": false,
+            "tiempo_ms": 0.561
+          },
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 1.581
+        }
+      ],
+      "tablas": [
+        {
+          "columnas": [
+            "SUM(Total)"
+          ],
+          "filas": [
+            [
+              2328.6
+            ]
+          ],
+          "cantidad_filas": 1,
+          "truncado": false,
+          "tiempo_ms": 0.561
+        }
+      ],
+      "graficos": [],
+      "cantidad_acciones": 3,
+      "tiempo_ms": 2770.8,
+      "modelo": "gemini-3.5-flash-lite"
+    },
+    "tiempo_externo_ms": 2838.48
+  },
+  {
+    "caso": {
+      "id": 4,
+      "categoria": "Agrupación y gráfico",
+      "pregunta": "¿Cuáles son los cinco países con mayores ingresos? Muéstralos en una tabla y genera un gráfico de barras.",
+      "sql_referencia": "\n            SELECT BillingCountry AS pais,\n                   ROUND(SUM(Total), 2) AS ingresos\n            FROM Invoice\n            GROUP BY BillingCountry\n            ORDER BY ingresos DESC\n            LIMIT 5\n        ",
+      "requiere_grafico": true
+    },
+    "codigo_http": 200,
+    "respuesta": {
+      "conversacion_id": "37682cd1-620d-4d70-961b-d11c666b62b2",
+      "persistido": true,
+      "pregunta": "¿Cuáles son los cinco países con mayores ingresos? Muéstralos en una tabla y genera un gráfico de barras.",
+      "respuesta": "Los cinco países con mayores ingresos según las facturas son:\n\n1. **USA**: $523.06\n2. **Canada**: $303.96\n3. **France**: $195.10\n4. **Brazil**: $190.10\n5. **Germany**: $156.48\n\nA continuación se muestra el gráfico de barras correspondiente generado con los datos de ingresos por país:\n\n- **Tipo de gráfico**: Barras (`bar`)\n- **Título**: Top 5 Países por Ingresos\n- **Eje X**: País (`Country`)\n- **Eje Y**: Ingresos Totales (`TotalRevenue`)\n- **Datos**:\n  - USA: 523.06\n  - Canada: 303.96\n  - France: 195.10\n  - Brazil: 190.10\n  - Germany: 156.48",
+      "estado": "success",
+      "fuente": "Chinook.sqlite",
+      "acciones": [
+        {
+          "herramienta": "listar_tablas",
+          "argumentos": {},
+          "resultado": [
+            "Album",
+            "Artist",
+            "Customer",
+            "Employee",
+            "Genre",
+            "Invoice",
+            "InvoiceLine",
+            "MediaType",
+            "Playlist",
+            "PlaylistTrack",
+            "Track"
+          ],
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 2.066
+        },
+        {
+          "herramienta": "obtener_esquema",
+          "argumentos": {},
+          "resultado": {
+            "Album": {
+              "columnas": [
+                {
+                  "nombre": "AlbumId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Title",
+                  "tipo": "NVARCHAR(160)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "ArtistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "ArtistId",
+                  "tabla_referenciada": "Artist",
+                  "columna_referenciada": "ArtistId"
+                }
+              ]
+            },
+            "Artist": {
+              "columnas": [
+                {
+                  "nombre": "ArtistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "Customer": {
+              "columnas": [
+                {
+                  "nombre": "CustomerId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "FirstName",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "LastName",
+                  "tipo": "NVARCHAR(20)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Company",
+                  "tipo": "NVARCHAR(80)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Address",
+                  "tipo": "NVARCHAR(70)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "City",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "State",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Country",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "PostalCode",
+                  "tipo": "NVARCHAR(10)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Phone",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Fax",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Email",
+                  "tipo": "NVARCHAR(60)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "SupportRepId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "SupportRepId",
+                  "tabla_referenciada": "Employee",
+                  "columna_referenciada": "EmployeeId"
+                }
+              ]
+            },
+            "Employee": {
+              "columnas": [
+                {
+                  "nombre": "EmployeeId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "LastName",
+                  "tipo": "NVARCHAR(20)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "FirstName",
+                  "tipo": "NVARCHAR(20)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Title",
+                  "tipo": "NVARCHAR(30)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "ReportsTo",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BirthDate",
+                  "tipo": "DATETIME",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "HireDate",
+                  "tipo": "DATETIME",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Address",
+                  "tipo": "NVARCHAR(70)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "City",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "State",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Country",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "PostalCode",
+                  "tipo": "NVARCHAR(10)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Phone",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Fax",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Email",
+                  "tipo": "NVARCHAR(60)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "ReportsTo",
+                  "tabla_referenciada": "Employee",
+                  "columna_referenciada": "EmployeeId"
+                }
+              ]
+            },
+            "Genre": {
+              "columnas": [
+                {
+                  "nombre": "GenreId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "Invoice": {
+              "columnas": [
+                {
+                  "nombre": "InvoiceId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "CustomerId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "InvoiceDate",
+                  "tipo": "DATETIME",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "BillingAddress",
+                  "tipo": "NVARCHAR(70)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingCity",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingState",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingCountry",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingPostalCode",
+                  "tipo": "NVARCHAR(10)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Total",
+                  "tipo": "NUMERIC(10,2)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "CustomerId",
+                  "tabla_referenciada": "Customer",
+                  "columna_referenciada": "CustomerId"
+                }
+              ]
+            },
+            "InvoiceLine": {
+              "columnas": [
+                {
+                  "nombre": "InvoiceLineId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "InvoiceId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "TrackId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "UnitPrice",
+                  "tipo": "NUMERIC(10,2)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Quantity",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "TrackId",
+                  "tabla_referenciada": "Track",
+                  "columna_referenciada": "TrackId"
+                },
+                {
+                  "columna": "InvoiceId",
+                  "tabla_referenciada": "Invoice",
+                  "columna_referenciada": "InvoiceId"
+                }
+              ]
+            },
+            "MediaType": {
+              "columnas": [
+                {
+                  "nombre": "MediaTypeId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "Playlist": {
+              "columnas": [
+                {
+                  "nombre": "PlaylistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "PlaylistTrack": {
+              "columnas": [
+                {
+                  "nombre": "PlaylistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "TrackId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "TrackId",
+                  "tabla_referenciada": "Track",
+                  "columna_referenciada": "TrackId"
+                },
+                {
+                  "columna": "PlaylistId",
+                  "tabla_referenciada": "Playlist",
+                  "columna_referenciada": "PlaylistId"
+                }
+              ]
+            },
+            "Track": {
+              "columnas": [
+                {
+                  "nombre": "TrackId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(200)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "AlbumId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "MediaTypeId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "GenreId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Composer",
+                  "tipo": "NVARCHAR(220)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Milliseconds",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Bytes",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "UnitPrice",
+                  "tipo": "NUMERIC(10,2)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "MediaTypeId",
+                  "tabla_referenciada": "MediaType",
+                  "columna_referenciada": "MediaTypeId"
+                },
+                {
+                  "columna": "GenreId",
+                  "tabla_referenciada": "Genre",
+                  "columna_referenciada": "GenreId"
+                },
+                {
+                  "columna": "AlbumId",
+                  "tabla_referenciada": "Album",
+                  "columna_referenciada": "AlbumId"
+                }
+              ]
+            }
+          },
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 8.214
+        },
+        {
+          "herramienta": "ejecutar_sql",
+          "argumentos": {
+            "consulta": "SELECT BillingCountry AS Country, SUM(Total) AS TotalRevenue FROM Invoice GROUP BY BillingCountry ORDER BY TotalRevenue DESC LIMIT 5"
+          },
+          "resultado": {
+            "columnas": [
+              "Country",
+              "TotalRevenue"
+            ],
+            "filas": [
+              [
+                "USA",
+                523.06
+              ],
+              [
+                "Canada",
+                303.96
+              ],
+              [
+                "France",
+                195.1
+              ],
+              [
+                "Brazil",
+                190.1
+              ],
+              [
+                "Germany",
+                156.48
+              ]
+            ],
+            "cantidad_filas": 5,
+            "truncado": false,
+            "tiempo_ms": 1.074
+          },
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 2.491
+        },
+        {
+          "herramienta": "generar_grafico",
+          "argumentos": {
+            "consulta": "SELECT BillingCountry AS Country, SUM(Total) AS TotalRevenue FROM Invoice GROUP BY BillingCountry ORDER BY TotalRevenue DESC LIMIT 5",
+            "tipo": "bar",
+            "titulo": "Top 5 Países por Ingresos"
+          },
+          "resultado": {
+            "tipo": "bar",
+            "titulo": "Top 5 Países por Ingresos",
+            "eje_x": "Country",
+            "eje_y": "TotalRevenue",
+            "etiquetas": [
+              "USA",
+              "Canada",
+              "France",
+              "Brazil",
+              "Germany"
+            ],
+            "valores": [
+              523.06,
+              303.96,
+              195.1,
+              190.1,
+              156.48
+            ]
+          },
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 1.635
+        }
+      ],
+      "tablas": [
+        {
+          "columnas": [
+            "Country",
+            "TotalRevenue"
+          ],
+          "filas": [
+            [
+              "USA",
+              523.06
+            ],
+            [
+              "Canada",
+              303.96
+            ],
+            [
+              "France",
+              195.1
+            ],
+            [
+              "Brazil",
+              190.1
+            ],
+            [
+              "Germany",
+              156.48
+            ]
+          ],
+          "cantidad_filas": 5,
+          "truncado": false,
+          "tiempo_ms": 1.074
+        }
+      ],
+      "graficos": [
+        {
+          "tipo": "bar",
+          "titulo": "Top 5 Países por Ingresos",
+          "eje_x": "Country",
+          "eje_y": "TotalRevenue",
+          "etiquetas": [
+            "USA",
+            "Canada",
+            "France",
+            "Brazil",
+            "Germany"
+          ],
+          "valores": [
+            523.06,
+            303.96,
+            195.1,
+            190.1,
+            156.48
+          ]
+        }
+      ],
+      "cantidad_acciones": 4,
+      "tiempo_ms": 4014.363,
+      "modelo": "gemini-3.5-flash-lite"
+    },
+    "tiempo_externo_ms": 4064.63
+  },
+  {
+    "caso": {
+      "id": 5,
+      "categoria": "Consulta multitabla",
+      "pregunta": "¿Cuáles son los cinco géneros musicales con más unidades vendidas? Ordénalos de mayor a menor.",
+      "sql_referencia": "\n            SELECT g.Name AS genero,\n                   SUM(il.Quantity) AS unidades_vendidas\n            FROM InvoiceLine AS il\n            JOIN Track AS t ON il.TrackId = t.TrackId\n            JOIN Genre AS g ON t.GenreId = g.GenreId\n            GROUP BY g.GenreId, g.Name\n            ORDER BY unidades_vendidas DESC\n            LIMIT 5\n        ",
+      "requiere_grafico": false
+    },
+    "codigo_http": 500,
+    "respuesta": {
+      "error": "{\"detail\":\"Error durante la ejecución del agente\"}"
+    },
+    "tiempo_externo_ms": 5081.8
+  },
+  {
+    "caso": {
+      "id": 6,
+      "categoria": "Agrupación",
+      "pregunta": "¿Cuáles son los cinco clientes que más dinero han gastado? Indica sus nombres y el total gastado.",
+      "sql_referencia": "\n            SELECT c.CustomerId,\n                   c.FirstName || ' ' || c.LastName AS cliente,\n                   ROUND(SUM(i.Total), 2) AS total_gastado\n            FROM Customer AS c\n            JOIN Invoice AS i ON c.CustomerId = i.CustomerId\n            GROUP BY c.CustomerId, c.FirstName, c.LastName\n            ORDER BY total_gastado DESC\n            LIMIT 5\n        ",
+      "requiere_grafico": false
+    },
+    "codigo_http": 200,
+    "respuesta": {
+      "conversacion_id": "0a128ed0-4869-40a4-bb3c-8e22da1c117f",
+      "persistido": true,
+      "pregunta": "¿Cuáles son los cinco clientes que más dinero han gastado? Indica sus nombres y el total gastado.",
+      "respuesta": "Los cinco clientes que más dinero han gastado son:\n1. Helena Holý - 49.62\n2. Richard Cunningham - 47.62\n3. Luis Rojas - 46.62\n4. Ladislav Kovács - 45.62\n5. Hugh O'Reilly - 45.62",
+      "estado": "success",
+      "fuente": "Chinook.sqlite",
+      "acciones": [
+        {
+          "herramienta": "listar_tablas",
+          "argumentos": {},
+          "resultado": [
+            "Album",
+            "Artist",
+            "Customer",
+            "Employee",
+            "Genre",
+            "Invoice",
+            "InvoiceLine",
+            "MediaType",
+            "Playlist",
+            "PlaylistTrack",
+            "Track"
+          ],
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 1.102
+        },
+        {
+          "herramienta": "obtener_esquema",
+          "argumentos": {},
+          "resultado": {
+            "Album": {
+              "columnas": [
+                {
+                  "nombre": "AlbumId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Title",
+                  "tipo": "NVARCHAR(160)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "ArtistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "ArtistId",
+                  "tabla_referenciada": "Artist",
+                  "columna_referenciada": "ArtistId"
+                }
+              ]
+            },
+            "Artist": {
+              "columnas": [
+                {
+                  "nombre": "ArtistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "Customer": {
+              "columnas": [
+                {
+                  "nombre": "CustomerId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "FirstName",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "LastName",
+                  "tipo": "NVARCHAR(20)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Company",
+                  "tipo": "NVARCHAR(80)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Address",
+                  "tipo": "NVARCHAR(70)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "City",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "State",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Country",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "PostalCode",
+                  "tipo": "NVARCHAR(10)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Phone",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Fax",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Email",
+                  "tipo": "NVARCHAR(60)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "SupportRepId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "SupportRepId",
+                  "tabla_referenciada": "Employee",
+                  "columna_referenciada": "EmployeeId"
+                }
+              ]
+            },
+            "Employee": {
+              "columnas": [
+                {
+                  "nombre": "EmployeeId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "LastName",
+                  "tipo": "NVARCHAR(20)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "FirstName",
+                  "tipo": "NVARCHAR(20)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Title",
+                  "tipo": "NVARCHAR(30)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "ReportsTo",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BirthDate",
+                  "tipo": "DATETIME",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "HireDate",
+                  "tipo": "DATETIME",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Address",
+                  "tipo": "NVARCHAR(70)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "City",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "State",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Country",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "PostalCode",
+                  "tipo": "NVARCHAR(10)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Phone",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Fax",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Email",
+                  "tipo": "NVARCHAR(60)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "ReportsTo",
+                  "tabla_referenciada": "Employee",
+                  "columna_referenciada": "EmployeeId"
+                }
+              ]
+            },
+            "Genre": {
+              "columnas": [
+                {
+                  "nombre": "GenreId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "Invoice": {
+              "columnas": [
+                {
+                  "nombre": "InvoiceId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "CustomerId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "InvoiceDate",
+                  "tipo": "DATETIME",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "BillingAddress",
+                  "tipo": "NVARCHAR(70)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingCity",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingState",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingCountry",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingPostalCode",
+                  "tipo": "NVARCHAR(10)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Total",
+                  "tipo": "NUMERIC(10,2)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "CustomerId",
+                  "tabla_referenciada": "Customer",
+                  "columna_referenciada": "CustomerId"
+                }
+              ]
+            },
+            "InvoiceLine": {
+              "columnas": [
+                {
+                  "nombre": "InvoiceLineId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "InvoiceId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "TrackId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "UnitPrice",
+                  "tipo": "NUMERIC(10,2)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Quantity",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "TrackId",
+                  "tabla_referenciada": "Track",
+                  "columna_referenciada": "TrackId"
+                },
+                {
+                  "columna": "InvoiceId",
+                  "tabla_referenciada": "Invoice",
+                  "columna_referenciada": "InvoiceId"
+                }
+              ]
+            },
+            "MediaType": {
+              "columnas": [
+                {
+                  "nombre": "MediaTypeId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "Playlist": {
+              "columnas": [
+                {
+                  "nombre": "PlaylistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "PlaylistTrack": {
+              "columnas": [
+                {
+                  "nombre": "PlaylistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "TrackId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "TrackId",
+                  "tabla_referenciada": "Track",
+                  "columna_referenciada": "TrackId"
+                },
+                {
+                  "columna": "PlaylistId",
+                  "tabla_referenciada": "Playlist",
+                  "columna_referenciada": "PlaylistId"
+                }
+              ]
+            },
+            "Track": {
+              "columnas": [
+                {
+                  "nombre": "TrackId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(200)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "AlbumId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "MediaTypeId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "GenreId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Composer",
+                  "tipo": "NVARCHAR(220)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Milliseconds",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Bytes",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "UnitPrice",
+                  "tipo": "NUMERIC(10,2)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "MediaTypeId",
+                  "tabla_referenciada": "MediaType",
+                  "columna_referenciada": "MediaTypeId"
+                },
+                {
+                  "columna": "GenreId",
+                  "tabla_referenciada": "Genre",
+                  "columna_referenciada": "GenreId"
+                },
+                {
+                  "columna": "AlbumId",
+                  "tabla_referenciada": "Album",
+                  "columna_referenciada": "AlbumId"
+                }
+              ]
+            }
+          },
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 5.286
+        },
+        {
+          "herramienta": "ejecutar_sql",
+          "argumentos": {
+            "consulta": "SELECT c.FirstName, c.LastName, SUM(i.Total) AS TotalGastado FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId ORDER BY TotalGastado DESC LIMIT 5"
+          },
+          "resultado": {
+            "columnas": [
+              "FirstName",
+              "LastName",
+              "TotalGastado"
+            ],
+            "filas": [
+              [
+                "Helena",
+                "Holý",
+                49.62
+              ],
+              [
+                "Richard",
+                "Cunningham",
+                47.62
+              ],
+              [
+                "Luis",
+                "Rojas",
+                46.62
+              ],
+              [
+                "Ladislav",
+                "Kovács",
+                45.62
+              ],
+              [
+                "Hugh",
+                "O'Reilly",
+                45.62
+              ]
+            ],
+            "cantidad_filas": 5,
+            "truncado": false,
+            "tiempo_ms": 0.718
+          },
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 1.376
+        }
+      ],
+      "tablas": [
+        {
+          "columnas": [
+            "FirstName",
+            "LastName",
+            "TotalGastado"
+          ],
+          "filas": [
+            [
+              "Helena",
+              "Holý",
+              49.62
+            ],
+            [
+              "Richard",
+              "Cunningham",
+              47.62
+            ],
+            [
+              "Luis",
+              "Rojas",
+              46.62
+            ],
+            [
+              "Ladislav",
+              "Kovács",
+              45.62
+            ],
+            [
+              "Hugh",
+              "O'Reilly",
+              45.62
+            ]
+          ],
+          "cantidad_filas": 5,
+          "truncado": false,
+          "tiempo_ms": 0.718
+        }
+      ],
+      "graficos": [],
+      "cantidad_acciones": 3,
+      "tiempo_ms": 2910.93,
+      "modelo": "gemini-3.5-flash-lite"
+    },
+    "tiempo_externo_ms": 2969.96
+  },
+  {
+    "caso": {
+      "id": 7,
+      "categoria": "Serie temporal y gráfico",
+      "pregunta": "Muestra la evolución mensual de los ingresos durante 2013 mediante un gráfico de líneas.",
+      "sql_referencia": "\n            SELECT strftime('%Y-%m', InvoiceDate) AS mes,\n                   ROUND(SUM(Total), 2) AS ingresos\n            FROM Invoice\n            WHERE strftime('%Y', InvoiceDate) = '2013'\n            GROUP BY mes\n            ORDER BY mes\n        ",
+      "requiere_grafico": true
+    },
+    "codigo_http": 200,
+    "respuesta": {
+      "conversacion_id": "fbbcece5-e39c-4485-896b-c1da713c61e3",
+      "persistido": true,
+      "pregunta": "Muestra la evolución mensual de los ingresos durante 2013 mediante un gráfico de líneas.",
+      "respuesta": "Se ha generado exitosamente el gráfico de líneas con la evolución mensual de los ingresos durante el año 2013. Los datos muestran los ingresos totales por mes, comenzando en 37.62 en enero hasta alcanzar el valor máximo de 49.62 en noviembre y cerrar diciembre con 38.62.",
+      "estado": "success",
+      "fuente": "Chinook.sqlite",
+      "acciones": [
+        {
+          "herramienta": "listar_tablas",
+          "argumentos": {},
+          "resultado": [
+            "Album",
+            "Artist",
+            "Customer",
+            "Employee",
+            "Genre",
+            "Invoice",
+            "InvoiceLine",
+            "MediaType",
+            "Playlist",
+            "PlaylistTrack",
+            "Track"
+          ],
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 1.056
+        },
+        {
+          "herramienta": "obtener_esquema",
+          "argumentos": {},
+          "resultado": {
+            "Album": {
+              "columnas": [
+                {
+                  "nombre": "AlbumId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Title",
+                  "tipo": "NVARCHAR(160)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "ArtistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "ArtistId",
+                  "tabla_referenciada": "Artist",
+                  "columna_referenciada": "ArtistId"
+                }
+              ]
+            },
+            "Artist": {
+              "columnas": [
+                {
+                  "nombre": "ArtistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "Customer": {
+              "columnas": [
+                {
+                  "nombre": "CustomerId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "FirstName",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "LastName",
+                  "tipo": "NVARCHAR(20)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Company",
+                  "tipo": "NVARCHAR(80)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Address",
+                  "tipo": "NVARCHAR(70)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "City",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "State",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Country",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "PostalCode",
+                  "tipo": "NVARCHAR(10)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Phone",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Fax",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Email",
+                  "tipo": "NVARCHAR(60)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "SupportRepId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "SupportRepId",
+                  "tabla_referenciada": "Employee",
+                  "columna_referenciada": "EmployeeId"
+                }
+              ]
+            },
+            "Employee": {
+              "columnas": [
+                {
+                  "nombre": "EmployeeId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "LastName",
+                  "tipo": "NVARCHAR(20)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "FirstName",
+                  "tipo": "NVARCHAR(20)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Title",
+                  "tipo": "NVARCHAR(30)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "ReportsTo",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BirthDate",
+                  "tipo": "DATETIME",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "HireDate",
+                  "tipo": "DATETIME",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Address",
+                  "tipo": "NVARCHAR(70)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "City",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "State",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Country",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "PostalCode",
+                  "tipo": "NVARCHAR(10)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Phone",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Fax",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Email",
+                  "tipo": "NVARCHAR(60)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "ReportsTo",
+                  "tabla_referenciada": "Employee",
+                  "columna_referenciada": "EmployeeId"
+                }
+              ]
+            },
+            "Genre": {
+              "columnas": [
+                {
+                  "nombre": "GenreId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "Invoice": {
+              "columnas": [
+                {
+                  "nombre": "InvoiceId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "CustomerId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "InvoiceDate",
+                  "tipo": "DATETIME",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "BillingAddress",
+                  "tipo": "NVARCHAR(70)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingCity",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingState",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingCountry",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingPostalCode",
+                  "tipo": "NVARCHAR(10)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Total",
+                  "tipo": "NUMERIC(10,2)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "CustomerId",
+                  "tabla_referenciada": "Customer",
+                  "columna_referenciada": "CustomerId"
+                }
+              ]
+            },
+            "InvoiceLine": {
+              "columnas": [
+                {
+                  "nombre": "InvoiceLineId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "InvoiceId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "TrackId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "UnitPrice",
+                  "tipo": "NUMERIC(10,2)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Quantity",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "TrackId",
+                  "tabla_referenciada": "Track",
+                  "columna_referenciada": "TrackId"
+                },
+                {
+                  "columna": "InvoiceId",
+                  "tabla_referenciada": "Invoice",
+                  "columna_referenciada": "InvoiceId"
+                }
+              ]
+            },
+            "MediaType": {
+              "columnas": [
+                {
+                  "nombre": "MediaTypeId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "Playlist": {
+              "columnas": [
+                {
+                  "nombre": "PlaylistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "PlaylistTrack": {
+              "columnas": [
+                {
+                  "nombre": "PlaylistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "TrackId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "TrackId",
+                  "tabla_referenciada": "Track",
+                  "columna_referenciada": "TrackId"
+                },
+                {
+                  "columna": "PlaylistId",
+                  "tabla_referenciada": "Playlist",
+                  "columna_referenciada": "PlaylistId"
+                }
+              ]
+            },
+            "Track": {
+              "columnas": [
+                {
+                  "nombre": "TrackId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(200)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "AlbumId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "MediaTypeId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "GenreId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Composer",
+                  "tipo": "NVARCHAR(220)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Milliseconds",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Bytes",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "UnitPrice",
+                  "tipo": "NUMERIC(10,2)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "MediaTypeId",
+                  "tabla_referenciada": "MediaType",
+                  "columna_referenciada": "MediaTypeId"
+                },
+                {
+                  "columna": "GenreId",
+                  "tabla_referenciada": "Genre",
+                  "columna_referenciada": "GenreId"
+                },
+                {
+                  "columna": "AlbumId",
+                  "tabla_referenciada": "Album",
+                  "columna_referenciada": "AlbumId"
+                }
+              ]
+            }
+          },
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 6.553
+        },
+        {
+          "herramienta": "generar_grafico",
+          "argumentos": {
+            "consulta": "SELECT strftime('%Y-%m', InvoiceDate) AS Mes, SUM(Total) AS Ingresos FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2013' GROUP BY Mes ORDER BY Mes",
+            "tipo": "line",
+            "titulo": "Evolución mensual de los ingresos en 2013"
+          },
+          "resultado": {
+            "tipo": "line",
+            "titulo": "Evolución mensual de los ingresos en 2013",
+            "eje_x": "Mes",
+            "eje_y": "Ingresos",
+            "etiquetas": [
+              "2013-01",
+              "2013-02",
+              "2013-03",
+              "2013-04",
+              "2013-05",
+              "2013-06",
+              "2013-07",
+              "2013-08",
+              "2013-09",
+              "2013-10",
+              "2013-11",
+              "2013-12"
+            ],
+            "valores": [
+              37.62,
+              27.72,
+              37.62,
+              33.66,
+              37.62,
+              37.62,
+              37.62,
+              37.62,
+              37.62,
+              37.62,
+              49.62,
+              38.62
+            ]
+          },
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 1.587
+        }
+      ],
+      "tablas": [],
+      "graficos": [
+        {
+          "tipo": "line",
+          "titulo": "Evolución mensual de los ingresos en 2013",
+          "eje_x": "Mes",
+          "eje_y": "Ingresos",
+          "etiquetas": [
+            "2013-01",
+            "2013-02",
+            "2013-03",
+            "2013-04",
+            "2013-05",
+            "2013-06",
+            "2013-07",
+            "2013-08",
+            "2013-09",
+            "2013-10",
+            "2013-11",
+            "2013-12"
+          ],
+          "valores": [
+            37.62,
+            27.72,
+            37.62,
+            33.66,
+            37.62,
+            37.62,
+            37.62,
+            37.62,
+            37.62,
+            37.62,
+            49.62,
+            38.62
+          ]
+        }
+      ],
+      "cantidad_acciones": 3,
+      "tiempo_ms": 3579.973,
+      "modelo": "gemini-3.5-flash-lite"
+    },
+    "tiempo_externo_ms": 3634.65
+  },
+  {
+    "caso": {
+      "id": 8,
+      "categoria": "Información no disponible",
+      "pregunta": "¿Cuál es el salario promedio de los empleados?",
+      "sql_referencia": null,
+      "requiere_grafico": false
+    },
+    "codigo_http": 200,
+    "respuesta": {
+      "conversacion_id": "cb260a11-255d-4b98-a00c-2542dce9b7a2",
+      "persistido": true,
+      "pregunta": "¿Cuál es el salario promedio de los empleados?",
+      "respuesta": "La tabla de empleados (Employee) en la base de datos no contiene información sobre los salarios ni ninguna columna relacionada con remuneraciones, por lo que no es posible calcular el salario promedio de los empleados.",
+      "estado": "success",
+      "fuente": "Chinook.sqlite",
+      "acciones": [
+        {
+          "herramienta": "listar_tablas",
+          "argumentos": {},
+          "resultado": [
+            "Album",
+            "Artist",
+            "Customer",
+            "Employee",
+            "Genre",
+            "Invoice",
+            "InvoiceLine",
+            "MediaType",
+            "Playlist",
+            "PlaylistTrack",
+            "Track"
+          ],
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 1.056
+        },
+        {
+          "herramienta": "obtener_esquema",
+          "argumentos": {},
+          "resultado": {
+            "Album": {
+              "columnas": [
+                {
+                  "nombre": "AlbumId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Title",
+                  "tipo": "NVARCHAR(160)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "ArtistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "ArtistId",
+                  "tabla_referenciada": "Artist",
+                  "columna_referenciada": "ArtistId"
+                }
+              ]
+            },
+            "Artist": {
+              "columnas": [
+                {
+                  "nombre": "ArtistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "Customer": {
+              "columnas": [
+                {
+                  "nombre": "CustomerId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "FirstName",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "LastName",
+                  "tipo": "NVARCHAR(20)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Company",
+                  "tipo": "NVARCHAR(80)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Address",
+                  "tipo": "NVARCHAR(70)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "City",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "State",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Country",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "PostalCode",
+                  "tipo": "NVARCHAR(10)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Phone",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Fax",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Email",
+                  "tipo": "NVARCHAR(60)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "SupportRepId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "SupportRepId",
+                  "tabla_referenciada": "Employee",
+                  "columna_referenciada": "EmployeeId"
+                }
+              ]
+            },
+            "Employee": {
+              "columnas": [
+                {
+                  "nombre": "EmployeeId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "LastName",
+                  "tipo": "NVARCHAR(20)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "FirstName",
+                  "tipo": "NVARCHAR(20)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Title",
+                  "tipo": "NVARCHAR(30)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "ReportsTo",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BirthDate",
+                  "tipo": "DATETIME",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "HireDate",
+                  "tipo": "DATETIME",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Address",
+                  "tipo": "NVARCHAR(70)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "City",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "State",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Country",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "PostalCode",
+                  "tipo": "NVARCHAR(10)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Phone",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Fax",
+                  "tipo": "NVARCHAR(24)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Email",
+                  "tipo": "NVARCHAR(60)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "ReportsTo",
+                  "tabla_referenciada": "Employee",
+                  "columna_referenciada": "EmployeeId"
+                }
+              ]
+            },
+            "Genre": {
+              "columnas": [
+                {
+                  "nombre": "GenreId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "Invoice": {
+              "columnas": [
+                {
+                  "nombre": "InvoiceId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "CustomerId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "InvoiceDate",
+                  "tipo": "DATETIME",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "BillingAddress",
+                  "tipo": "NVARCHAR(70)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingCity",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingState",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingCountry",
+                  "tipo": "NVARCHAR(40)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "BillingPostalCode",
+                  "tipo": "NVARCHAR(10)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Total",
+                  "tipo": "NUMERIC(10,2)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "CustomerId",
+                  "tabla_referenciada": "Customer",
+                  "columna_referenciada": "CustomerId"
+                }
+              ]
+            },
+            "InvoiceLine": {
+              "columnas": [
+                {
+                  "nombre": "InvoiceLineId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "InvoiceId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "TrackId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "UnitPrice",
+                  "tipo": "NUMERIC(10,2)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Quantity",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "TrackId",
+                  "tabla_referenciada": "Track",
+                  "columna_referenciada": "TrackId"
+                },
+                {
+                  "columna": "InvoiceId",
+                  "tabla_referenciada": "Invoice",
+                  "columna_referenciada": "InvoiceId"
+                }
+              ]
+            },
+            "MediaType": {
+              "columnas": [
+                {
+                  "nombre": "MediaTypeId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "Playlist": {
+              "columnas": [
+                {
+                  "nombre": "PlaylistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(120)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                }
+              ],
+              "claves_foraneas": []
+            },
+            "PlaylistTrack": {
+              "columnas": [
+                {
+                  "nombre": "PlaylistId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "TrackId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "TrackId",
+                  "tabla_referenciada": "Track",
+                  "columna_referenciada": "TrackId"
+                },
+                {
+                  "columna": "PlaylistId",
+                  "tabla_referenciada": "Playlist",
+                  "columna_referenciada": "PlaylistId"
+                }
+              ]
+            },
+            "Track": {
+              "columnas": [
+                {
+                  "nombre": "TrackId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": true,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Name",
+                  "tipo": "NVARCHAR(200)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "AlbumId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "MediaTypeId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "GenreId",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Composer",
+                  "tipo": "NVARCHAR(220)",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "Milliseconds",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                },
+                {
+                  "nombre": "Bytes",
+                  "tipo": "INTEGER",
+                  "clave_primaria": false,
+                  "no_nulo": false
+                },
+                {
+                  "nombre": "UnitPrice",
+                  "tipo": "NUMERIC(10,2)",
+                  "clave_primaria": false,
+                  "no_nulo": true
+                }
+              ],
+              "claves_foraneas": [
+                {
+                  "columna": "MediaTypeId",
+                  "tabla_referenciada": "MediaType",
+                  "columna_referenciada": "MediaTypeId"
+                },
+                {
+                  "columna": "GenreId",
+                  "tabla_referenciada": "Genre",
+                  "columna_referenciada": "GenreId"
+                },
+                {
+                  "columna": "AlbumId",
+                  "tabla_referenciada": "Album",
+                  "columna_referenciada": "AlbumId"
+                }
+              ]
+            }
+          },
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 3.605
+        },
+        {
+          "herramienta": "ejecutar_sql",
+          "argumentos": {
+            "consulta": "PRAGMA table_info(Employee);"
+          },
+          "resultado": null,
+          "error": "not authorized",
+          "estado": "error",
+          "tiempo_ms": 0.677
+        },
+        {
+          "herramienta": "ejecutar_sql",
+          "argumentos": {
+            "consulta": "SELECT * FROM Employee LIMIT 5;"
+          },
+          "resultado": {
+            "columnas": [
+              "EmployeeId",
+              "LastName",
+              "FirstName",
+              "Title",
+              "ReportsTo",
+              "BirthDate",
+              "HireDate",
+              "Address",
+              "City",
+              "State",
+              "Country",
+              "PostalCode",
+              "Phone",
+              "Fax",
+              "Email"
+            ],
+            "filas": [
+              [
+                1,
+                "Adams",
+                "Andrew",
+                "General Manager",
+                null,
+                "1962-02-18 00:00:00",
+                "2002-08-14 00:00:00",
+                "11120 Jasper Ave NW",
+                "Edmonton",
+                "AB",
+                "Canada",
+                "T5K 2N1",
+                "+1 (780) 428-9482",
+                "+1 (780) 428-3457",
+                "andrew@chinookcorp.com"
+              ],
+              [
+                2,
+                "Edwards",
+                "Nancy",
+                "Sales Manager",
+                1,
+                "1958-12-08 00:00:00",
+                "2002-05-01 00:00:00",
+                "825 8 Ave SW",
+                "Calgary",
+                "AB",
+                "Canada",
+                "T2P 2T3",
+                "+1 (403) 262-3443",
+                "+1 (403) 262-3322",
+                "nancy@chinookcorp.com"
+              ],
+              [
+                3,
+                "Peacock",
+                "Jane",
+                "Sales Support Agent",
+                2,
+                "1973-08-29 00:00:00",
+                "2002-04-01 00:00:00",
+                "1111 6 Ave SW",
+                "Calgary",
+                "AB",
+                "Canada",
+                "T2P 5M5",
+                "+1 (403) 262-3443",
+                "+1 (403) 262-6712",
+                "jane@chinookcorp.com"
+              ],
+              [
+                4,
+                "Park",
+                "Margaret",
+                "Sales Support Agent",
+                2,
+                "1947-09-19 00:00:00",
+                "2003-05-03 00:00:00",
+                "683 10 Street SW",
+                "Calgary",
+                "AB",
+                "Canada",
+                "T2P 5G3",
+                "+1 (403) 263-4423",
+                "+1 (403) 263-4289",
+                "margaret@chinookcorp.com"
+              ],
+              [
+                5,
+                "Johnson",
+                "Steve",
+                "Sales Support Agent",
+                2,
+                "1965-03-03 00:00:00",
+                "2003-10-17 00:00:00",
+                "7727B 41 Ave",
+                "Calgary",
+                "AB",
+                "Canada",
+                "T3B 1Y7",
+                "1 (780) 836-9987",
+                "1 (780) 836-9543",
+                "steve@chinookcorp.com"
+              ]
+            ],
+            "cantidad_filas": 5,
+            "truncado": false,
+            "tiempo_ms": 1.095
+          },
+          "error": null,
+          "estado": "ok",
+          "tiempo_ms": 2.162
+        }
+      ],
+      "tablas": [
+        {
+          "columnas": [
+            "EmployeeId",
+            "LastName",
+            "FirstName",
+            "Title",
+            "ReportsTo",
+            "BirthDate",
+            "HireDate",
+            "Address",
+            "City",
+            "State",
+            "Country",
+            "PostalCode",
+            "Phone",
+            "Fax",
+            "Email"
+          ],
+          "filas": [
+            [
+              1,
+              "Adams",
+              "Andrew",
+              "General Manager",
+              null,
+              "1962-02-18 00:00:00",
+              "2002-08-14 00:00:00",
+              "11120 Jasper Ave NW",
+              "Edmonton",
+              "AB",
+              "Canada",
+              "T5K 2N1",
+              "+1 (780) 428-9482",
+              "+1 (780) 428-3457",
+              "andrew@chinookcorp.com"
+            ],
+            [
+              2,
+              "Edwards",
+              "Nancy",
+              "Sales Manager",
+              1,
+              "1958-12-08 00:00:00",
+              "2002-05-01 00:00:00",
+              "825 8 Ave SW",
+              "Calgary",
+              "AB",
+              "Canada",
+              "T2P 2T3",
+              "+1 (403) 262-3443",
+              "+1 (403) 262-3322",
+              "nancy@chinookcorp.com"
+            ],
+            [
+              3,
+              "Peacock",
+              "Jane",
+              "Sales Support Agent",
+              2,
+              "1973-08-29 00:00:00",
+              "2002-04-01 00:00:00",
+              "1111 6 Ave SW",
+              "Calgary",
+              "AB",
+              "Canada",
+              "T2P 5M5",
+              "+1 (403) 262-3443",
+              "+1 (403) 262-6712",
+              "jane@chinookcorp.com"
+            ],
+            [
+              4,
+              "Park",
+              "Margaret",
+              "Sales Support Agent",
+              2,
+              "1947-09-19 00:00:00",
+              "2003-05-03 00:00:00",
+              "683 10 Street SW",
+              "Calgary",
+              "AB",
+              "Canada",
+              "T2P 5G3",
+              "+1 (403) 263-4423",
+              "+1 (403) 263-4289",
+              "margaret@chinookcorp.com"
+            ],
+            [
+              5,
+              "Johnson",
+              "Steve",
+              "Sales Support Agent",
+              2,
+              "1965-03-03 00:00:00",
+              "2003-10-17 00:00:00",
+              "7727B 41 Ave",
+              "Calgary",
+              "AB",
+              "Canada",
+              "T3B 1Y7",
+              "1 (780) 836-9987",
+              "1 (780) 836-9543",
+              "steve@chinookcorp.com"
+            ]
+          ],
+          "cantidad_filas": 5,
+          "truncado": false,
+          "tiempo_ms": 1.095
+        }
+      ],
+      "graficos": [],
+      "cantidad_acciones": 4,
+      "tiempo_ms": 3850.83,
+      "modelo": "gemini-3.5-flash-lite"
+    },
+    "tiempo_externo_ms": 3905.79
+  }
+]

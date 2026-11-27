@@ -1,0 +1,8 @@
+{
+  "fecha_ejecucion": "2026-11-27T16:14:37-05:00",
+  "fuente": "chinook",
+  "base_datos": "Chinook.sqlite",
+  "modelo": "gemini-3.5-flash-lite",
+  "cantidad_experimentos": 8,
+  "api_base": "http://127.0.0.1:8000"
+}
