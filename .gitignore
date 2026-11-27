@@ -34,3 +34,6 @@ data/importados/
 
 # Almacenamiento local de conversaciones
 data/app.sqlite3*
+
+# Capturas de la evaluación experimental
+/resultados/evaluacion/evidencias/
