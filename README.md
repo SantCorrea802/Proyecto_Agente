@@ -4,6 +4,8 @@ Aplicación web de un agente inteligente de propósito general y análisis de da
 
 El agente utiliza **smolagents** y Gemini para seleccionar y ejecutar herramientas de consulta SQL, análisis estadístico y generación de gráficos.
 
+**Video sustentacion:** https://www.youtube.com/watch?v=xF_BY4bxIjk
+
 ## Funcionalidades
 
 - Chat de propósito general con historial persistente.
